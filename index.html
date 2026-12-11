@@ -7844,6 +7844,26 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   }
   boot();
 })();
+</script> 
+   <script type="module">
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const auth2 = getAuth();
+document.addEventListener('click', async (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const txt = btn.textContent.trim();
+  if(txt !== 'دخول' && txt !== 'إنشاء حساب') return;
+  const inputs = [...document.querySelectorAll('input')];
+  const userIn = inputs.find(i=>i.type==='text');
+  const passIn = inputs.find(i=>i.type==='password');
+  if(!userIn || !passIn) return;
+  let email = userIn.value.trim();
+  if(!email.includes('@')) email = email + '@shay-sah.com';
+  try{
+    if(txt === 'دخول'){ await signInWithEmailAndPassword(auth2, email, passIn.value); alert('تم الدخول 🎉'); }
+    else { await createUserWithEmailAndPassword(auth2, email, passIn.value); alert('تم التسجيل 🎉'); }
+  }catch(err){ alert(err.message); }
+});
 </script>
 </body>
 </html>

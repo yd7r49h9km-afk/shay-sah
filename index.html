@@ -2527,10 +2527,13 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       data._meta = { seeded: 2 }; try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) {}
     }
     function flush() {
-      timer = null;
-      try { localStorage.setItem(LS_KEY, JSON.stringify(data)); }
-      catch (e) { var n = document.getElementById("store-note"); if (n) n.textContent = "مساحة التخزين في المتصفح ممتلئة، والتغييرات الأخيرة لم تُحفظ. نزّل نسخة احتياطية من الإعدادات ثم احذف صورًا أو بيانات قديمة."; }
-    }
+ timer = null;
+ try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e){}
+ try { if(window.db) window.db.collection("users").doc("x").set({data: JSON.stringify(data), updatedAt: Date.now()}); } catch(e){}
+}
+async function syncFromCloud(){ try{ if(!window.db) return; var d = await window.db.collection("users").doc("x").data(); if(d && d.data && d.data !== JSON.stringify(data)){ data = JSON.parse(d.data); try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){} Object.keys(subs).forEach(function(n){ notify(n); }); } }catch(e){} }
+setInterval(syncFromCloud, 3000);
+syncFromCloud();
     function save() { if (!timer) timer = setTimeout(flush, 120); }
     window.addEventListener("pagehide", function () { if (timer) { clearTimeout(timer); flush(); } });
     window.addEventListener("beforeunload", function () { if (timer) { clearTimeout(timer); flush(); } });

@@ -7864,6 +7864,37 @@ document.addEventListener('click', async (e)=>{
     else { await createUserWithEmailAndPassword(auth2, email, passIn.value); alert('تم التسجيل 🎉'); }
   }catch(err){ alert(err.message); }
 });
+</script> 
+   <!-- ☁️ مزامنة السحابة -->
+<script>
+async function syncCloud(){
+  try{
+    if(!window.db || !window.auth || !window.auth.currentUser) return;
+    var data={};
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      data[k]=localStorage.getItem(k);
+    }
+    await window.db.collection('appData').doc(window.auth.currentUser.uid).set({
+      data: JSON.stringify(data),
+      updatedAt: new Date(),
+      email: window.auth.currentUser.email||''
+    });
+  }catch(e){ console.log('sync skip',e); }
+}
+async function loadCloud(){
+  try{
+    if(!window.db || !window.auth || !window.auth.currentUser) return;
+    var doc=await window.db.collection('appData').doc(window.auth.currentUser.uid).get();
+    if(doc.exists){
+      var saved=JSON.parse(doc.data().data||'{}');
+      for(var k in saved){ if(!localStorage.getItem(k)) localStorage.setItem(k,saved[k]); }
+      location.reload();
+    }
+  }catch(e){}
+}
+setInterval(syncCloud, 10000);
+if(window.auth) window.auth.onAuthStateChanged(function(u){ if(u) loadCloud(); });
 </script>
 </body>
 </html>

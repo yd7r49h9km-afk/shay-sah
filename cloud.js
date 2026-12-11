@@ -1,8 +1,8 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const c={apiKey:"AIzaSyDoNcI0SUmwXTyoyG2MCDUFqTgtks-VKSE",authDomain:"shay-sah.firebaseapp.com",projectId:"shay-sah",storageBucket:"shay-sah.firebasestorage.app",messagingSenderId:"53941645442",appId:"1:53941645442:web:b66ad7a958f40d0ca9449b"};
-const app=initializeApp(c);
+const app = getApps().length ? getApp() : initializeApp(c);
 const auth=getAuth(app);
 const db=getFirestore(app);
 await signInAnonymously(auth).catch(()=>{});

@@ -10,6 +10,7 @@ const firebaseConfig = { apiKey: "AIzaSyDoNcI0SUmwXTyoyG2MCDUFqTgtks-VKSE", auth
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+window.auth=auth; window.db={collection:(n)=>({doc:(id)=>({set:(d)=>setDoc(doc(db,n,id),d),get:async()=>{const s=await getDoc(doc(db,n,id));return{exists:s.exists(),data:()=>s.data()}}})})};      
 window.signup = async (email, password, name) => { const u = await createUserWithEmailAndPassword(auth, email, password); await setDoc(doc(db, "users", u.user.uid), { name, email, createdAt: new Date() }); alert("تم التسجيل 🎉"); };
 window.login = async (email, password) => { await signInWithEmailAndPassword(auth, email, password); alert("تم الدخول ☕"); };
 </script>

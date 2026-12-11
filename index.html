@@ -1,6 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121010">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>شاي صح</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&family=Aref+Ruqaa:wght@700&display=swap">
 <style>
 /* Design: a tea house at night. Charcoal ground taken from the logo, leaf green for network sales and actions, copper for cash, rose for expenses.
@@ -695,6 +700,8 @@ html[data-skin="royal"] .simg { border-color: rgba(236, 198, 122, .16); }
 html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; background: rgba(236, 198, 122, .16) !important; }
 @media (prefers-reduced-motion: reduce) { html[data-skin="royal"] * { transition: none !important; animation: none !important; } }
 </style>
+</head>
+<body>
 
 <main class="gate" id="gate" lang="ar" dir="rtl">
   <div class="card">
@@ -712,7 +719,6 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       </div>
       <button class="btn" id="l-go" type="submit">دخول</button>
       <span class="status warn" id="l-status" role="alert"></span>
-      <button class="link" id="l-owner" type="button" hidden>دخول المالك (بكلمة سر المالك فقط)</button>
     </form>
     <ul class="roles">
       <li><span class="pill owner">مدير</span><span>كل الصلاحيات، والإعدادات، وإضافة الفريق.</span></li>
@@ -2156,7 +2162,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       <tbody id="us-body"></tbody>
     </table></div>
     <div class="empty" id="us-empty" hidden>ما أنشأت مستخدمين بعد.</div>
-    <p class="sub" style="margin-top:10px">كلمات السر تُحفظ مشفّرة ولا تظهر لأحد. هذا الدخول يميّز الموظفين عن بعض على جهاز المحل، لكنه لا يغني عن صلاحيات الدخول بحساب Claude، فاختر كلمات سر طويلة.</p>
+    <p class="sub" style="margin-top:10px">كلمات السر تُحفظ مشفّرة ولا تظهر لأحد. أنشئ لنفسك أولًا حسابًا بدور «مالك»: ما دام لا يوجد حساب مالك يفتح البرنامج مباشرة بصلاحية المالك بلا كلمة سر. البيانات محفوظة في هذا المتصفح وهذا الجهاز فقط، فاختر كلمات سر طويلة ونزّل نسخة احتياطية بانتظام.</p>
   </section>
 
   <section class="card" data-tab="setup" aria-labelledby="t-cc">
@@ -2236,7 +2242,6 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     <div class="field"><label for="dc-idle">تسجيل خروج تلقائي بعد خمول (دقائق، 0 = معطّل). يسري على من دخل باسم مستخدم وكلمة سر</label><input id="dc-idle" class="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
     <div class="field"><label for="dc-ws">بداية الأسبوع في صناديق التقرير</label><select id="dc-ws" class="money"><option value="">آخر 7 أيام</option><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الاثنين</option></select></div>
     <div class="field"><label for="dc-exm">مصروف بمبلغ لا يقل عن (0 = معطّل) يجب إرفاق إيصاله، وإلا يصلك تنبيه</label><input id="dc-exm" class="money" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
-    <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="dc-hcl"> إخفاء زر «الدخول بحساب Claude» من صفحة الدخول (يُطبَّق على هذا الجهاز أيضًا فور الحفظ)</label>
     <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="dc-cnt"> جرد المخزون إلزامي كل أسبوع (ينبّهك إن لم يُجرَ جرد خلال 7 أيام)</label>
     <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="dc-lockc"> قفل اليوم بعد إغلاقه على الأدمن (لا يُفتح إلا بطلب وموافقتك، ويبقى مفتوحًا 24 ساعة)</label>
     <div class="field"><label for="dc-face">بصمة الوجه عند دخول الموظفين</label><select id="dc-face" class="money"><option value="off">معطّلة</option><option value="ask">اختيارية (يمكنه التخطي)</option><option value="req">مطلوبة قبل الدخول</option></select></div>
@@ -2248,7 +2253,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
 
   <section class="card" data-tab="setup" data-min="owner" aria-labelledby="t-qr">
     <h2 id="t-qr">ربط جهاز جديد (رمز QR)</h2>
-    <p class="sub">امسح الرمز من الجهاز الجديد ليفتح الصفحة، ثم يسجّل الدخول باسم مستخدمه وكلمة سره. الرمز يفتح الصفحة فقط ولا يتجاوز الدخول، ولا يفتحها إلا من له صلاحية على الصفحة في Claude.</p>
+    <p class="sub">امسح الرمز من الجهاز الجديد ليفتح الصفحة، ثم يسجّل الدخول باسم مستخدمه وكلمة سره. الرمز يفتح الصفحة فقط ولا يتجاوز الدخول، ولا يغني عن اسم المستخدم وكلمة السر.</p>
     <div id="qr-box" style="display:flex;justify-content:center;padding:12px;background:#fff;border-radius:16px;width:fit-content;margin:8px auto"></div>
     <p class="hint" id="qr-url" style="direction:ltr;text-align:center;word-break:break-all"></p>
   </section>
@@ -2318,11 +2323,11 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   <section class="card" data-tab="team" data-min="owner" aria-labelledby="t-people">
     <h2 id="t-people">إضافة فريقك</h2>
     <ol class="steps">
-      <li>اضغط زر المشاركة أعلى الصفحة في Claude.</li>
-      <li>أضف بريد الموظف بصلاحية Contributor، وبريد الأدمن بصلاحية Editor.</li>
-      <li>عندما يفتح الرابط يسجّل دخوله بحسابه في Claude، ويظهر له دوره تلقائيًا.</li>
+      <li>من النموذج أدناه أنشئ لنفسك حساب «مالك» باسم مستخدم وكلمة سر.</li>
+      <li>أنشئ الموظفين والأدمن (اسم مستخدم وكلمة سر لكل واحد).</li>
+      <li>يدخل كل شخص بالاسم وكلمة السر فقط.</li>
     </ol>
-    <p class="sub" style="margin-top:10px">صلاحية Editor تسمح بنشر نسخ جديدة من الصفحة وتغيير قواعد الوصول، فأعطها لمن تثق به كليًا. الدخول يتم بحساب Claude، ولا توجد كلمات سر داخل الصفحة لأن أي كلمة سر داخل صفحة يمكن كشفها.</p>
+    <p class="sub" style="margin-top:10px">البيانات تُحفظ داخل متصفح هذا الجهاز فقط، ولا تنتقل بين الأجهزة تلقائيًا. للنقل نزّل نسخة احتياطية واسترجعها على الجهاز الآخر.</p>
   </section>
 
   <section class="card" data-tab="team" data-min="admin" aria-labelledby="t-rec">
@@ -2495,6 +2500,83 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     if (curReason && /^حذف/.test(act)) detail = (detail || "") + " · السبب: " + curReason;
     store.put("log", null, { ts: Date.now(), by: myId || "", name: dispName || "", act: act, detail: detail || "", branch: br }).catch(function () {});
   }
+
+  /* ---------- local storage backend (no server, no account): everything lives in ONE localStorage key ---------- */
+  var LS_KEY = "tea-sah-data-v1";
+  var LocalDB = (function () {
+    var data = {}, subs = {}, timer = null, dead = false;
+    try { data = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { data = {}; }
+    function flush() {
+      timer = null;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+      catch (e) { var n = document.getElementById("store-note"); if (n) n.textContent = "مساحة التخزين في المتصفح ممتلئة، والتغييرات الأخيرة لم تُحفظ. نزّل نسخة احتياطية من الإعدادات ثم احذف صورًا أو بيانات قديمة."; }
+    }
+    function save() { if (!timer) timer = setTimeout(flush, 120); }
+    window.addEventListener("pagehide", function () { if (timer) { clearTimeout(timer); flush(); } });
+    window.addEventListener("beforeunload", function () { if (timer) { clearTimeout(timer); flush(); } });
+    function copy(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+    function rid() { var a = "abcdefghijklmnopqrstuvwxyz0123456789", s = "", r = crypto.getRandomValues(new Uint8Array(20)); for (var i = 0; i < 20; i++) s += a[r[i] % a.length]; return s; }
+    function snapOf(name, filt) {
+      var c = data[name] || {}, ids = Object.keys(c).filter(function (id) { return !filt || filt(c[id]); });
+      return { docs: ids.map(function (id) { return { id: id, data: function () { return copy(c[id]); } }; }), metadata: { fromCache: false } };
+    }
+    function notify(name) { (subs[name] || []).slice().forEach(function (s) { setTimeout(function () { try { s.cb(snapOf(name, s.filt)); } catch (e) { if (window.console) console.error(e); } }, 0); }); }
+    function query(name, filt) {
+      return {
+        where: function (f, op, v) { return query(name, function (d) { var x = d && d[f]; if (!filt(d)) return false; if (op === ">=") return x >= v; if (op === "<=") return x <= v; if (op === ">") return x > v; if (op === "<") return x < v; return x === v; }); },
+        onSnapshot: function (cb) { var s = { cb: cb, filt: filt }; (subs[name] = subs[name] || []).push(s); setTimeout(function () { try { cb(snapOf(name, filt)); } catch (e) { if (window.console) console.error(e); } }, 0); return function () { subs[name] = (subs[name] || []).filter(function (x) { return x !== s; }); }; },
+        get: function () { return Promise.resolve(snapOf(name, filt)); }
+      };
+    }
+    function put(name, id, v) { (data[name] = data[name] || {})[id] = copy(v); save(); notify(name); }
+    return {
+      collection: function (name) {
+        var q = query(name, function () { return true; });
+        return {
+          where: q.where, onSnapshot: q.onSnapshot, get: q.get,
+          add: function (v) { var id = rid(); put(name, id, v); return Promise.resolve({ id: id }); },
+          doc: function (id) {
+            return {
+              set: function (v) { put(name, id, v); return Promise.resolve(); },
+              update: function (v) { var cur = data[name] && data[name][id]; if (!cur) return Promise.reject(new Error("not-found")); put(name, id, Object.assign({}, cur, v)); return Promise.resolve(); },
+              delete: function () { if (data[name]) { delete data[name][id]; save(); notify(name); } return Promise.resolve(); },
+              get: function () { var cur = data[name] && data[name][id]; return Promise.resolve({ exists: !!cur, id: id, data: function () { return copy(cur); } }); }
+            };
+          }
+        };
+      }
+    };
+  })();
+  window.addEventListener("storage", function (e) { if (e.key === LS_KEY) location.reload(); });
+  var LocalUser = { id: function () { return Promise.resolve("local"); }, profiles: function () { return Promise.resolve({}); } };
+  var LocalAssets = {
+    upload: function (blob) {
+      return new Promise(function (res, rej) {
+        var img = new Image(), u = URL.createObjectURL(blob);
+        img.onload = function () {
+          var k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+          var url = c.toDataURL("image/jpeg", 0.6); res({ id: "img" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), url: url, sizeBytes: url.length, contentType: "image/jpeg" });
+        };
+        img.onerror = function () { URL.revokeObjectURL(u); rej(new Error("bad image")); }; img.src = u;
+      });
+    },
+    list: function () { return Promise.resolve({ assets: [], usage: {} }); },
+    delete: function () { return Promise.resolve(); }
+  };
+  var LocalDL = {
+    save: function (o) {
+      return new Promise(function (res, rej) {
+        try {
+          var ext = String(o.filename || "").split(".").pop().toLowerCase(), types = { html: "text/html", csv: "text/csv", json: "application/json", txt: "text/plain" };
+          var b = o.data instanceof Blob ? o.data : new Blob([o.data], { type: (types[ext] || "application/octet-stream") + ";charset=utf-8" });
+          var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = o.filename || "file"; document.body.appendChild(a); a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); res();
+        } catch (e) { rej(e); }
+      });
+    }
+  };
+  function hasOwnerAcct() { return Object.keys(D.users).some(function (id) { var u = D.users[id]; return u.role === "owner" && u.active !== false && u.hash; }); }
   function dbStore(db) {
     var col = db.collection("sales");
     var ecol = db.collection("expenses");
@@ -2703,7 +2785,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     $("dc-appr").checked = !!m.needApproval;
     if (document.activeElement !== $("dc-idle")) $("dc-idle").value = m.idleMin ? String(m.idleMin) : "";
     $("dc-ws").value = (m.weekStart != null && m.weekStart >= 0) ? String(m.weekStart) : "";
-    if (document.activeElement !== $("dc-goal")) $("dc-goal").value = m.dayGoal ? String(m.dayGoal) : ""; $("dc-cnt").checked = !!m.countWeekly; $("dc-hcl").checked = !!m.hideClaude; if (document.activeElement !== $("dc-vat")) $("dc-vat").value = m.vatNo || ""; $("dc-face").value = m.faceMode || "off";
+    if (document.activeElement !== $("dc-goal")) $("dc-goal").value = m.dayGoal ? String(m.dayGoal) : ""; $("dc-cnt").checked = !!m.countWeekly; if (document.activeElement !== $("dc-vat")) $("dc-vat").value = m.vatNo || ""; $("dc-face").value = m.faceMode || "off";
     if (document.activeElement !== $("dc-exm")) $("dc-exm").value = m.expMax ? String(m.expMax) : "";
     if (document.activeElement !== $("dc-sf")) $("dc-sf").value = m.shiftFrom ? String(m.shiftFrom) : "";
     if (document.activeElement !== $("dc-st")) $("dc-st").value = m.shiftTo ? String(m.shiftTo) : ""; $("dc-lockc").checked = !!m.lockClosed;
@@ -2712,9 +2794,8 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   }
   function saveDelCfg() {
     if (role !== "owner" || !store) return;
-    try { localStorage.setItem("tea-hcl", $("dc-hcl").checked ? "1" : "0"); } catch (e) {}
     var lim = Math.max(0, Math.floor(norm($("dc-lim").value) || 0));
-    store.put("config", "misc", Object.assign({}, miscCfg(), { needReason: $("dc-need").checked, delLimit: lim, needApproval: $("dc-appr").checked, idleMin: Math.max(0, Math.floor(norm($("dc-idle").value) || 0)), weekStart: $("dc-ws").value === "" ? -1 : +$("dc-ws").value, dayGoal: Math.max(0, norm($("dc-goal").value) || 0), countWeekly: $("dc-cnt").checked, hideClaude: $("dc-hcl").checked, vatNo: $("dc-vat").value.replace(/\D/g, ""), faceMode: $("dc-face").value, expMax: Math.max(0, norm($("dc-exm").value) || 0), shiftFrom: Math.min(23, Math.max(0, Math.floor(norm($("dc-sf").value) || 0))), shiftTo: Math.min(24, Math.max(0, Math.floor(norm($("dc-st").value) || 0))), lockClosed: $("dc-lockc").checked, ownerPhone: $("dc-phone").value.replace(/\D/g, ""), autoLock: Math.max(0, Math.floor(norm($("dc-auto").value) || 0)), bigEdit: Math.max(0, norm($("dc-big").value) || 0) })).then(function () { say("dc-status", "تم حفظ الضوابط."); logAct("تعديل ضوابط الحذف", (lim ? "حد " + lim : "بلا حد") + (curReasonCfg() ? " · سبب إلزامي" : "")); })
+    store.put("config", "misc", Object.assign({}, miscCfg(), { needReason: $("dc-need").checked, delLimit: lim, needApproval: $("dc-appr").checked, idleMin: Math.max(0, Math.floor(norm($("dc-idle").value) || 0)), weekStart: $("dc-ws").value === "" ? -1 : +$("dc-ws").value, dayGoal: Math.max(0, norm($("dc-goal").value) || 0), countWeekly: $("dc-cnt").checked, vatNo: $("dc-vat").value.replace(/\D/g, ""), faceMode: $("dc-face").value, expMax: Math.max(0, norm($("dc-exm").value) || 0), shiftFrom: Math.min(23, Math.max(0, Math.floor(norm($("dc-sf").value) || 0))), shiftTo: Math.min(24, Math.max(0, Math.floor(norm($("dc-st").value) || 0))), lockClosed: $("dc-lockc").checked, ownerPhone: $("dc-phone").value.replace(/\D/g, ""), autoLock: Math.max(0, Math.floor(norm($("dc-auto").value) || 0)), bigEdit: Math.max(0, norm($("dc-big").value) || 0) })).then(function () { say("dc-status", "تم حفظ الضوابط."); logAct("تعديل ضوابط الحذف", (lim ? "حد " + lim : "بلا حد") + (curReasonCfg() ? " · سبب إلزامي" : "")); })
       .catch(function () { say("dc-status", SAVE_FAIL, true); });
   }
   function curReasonCfg() { return $("dc-need").checked; }
@@ -2965,7 +3046,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     store.put("reqs", null, { type: "pw", label: "طلب تغيير كلمة السر: " + (appUser.name || ""), by: myId || "", name: dispName || appUser.name || "", ts: Date.now(), branch: br, st: "pending", reason: "" })
       .then(function () { say("pw-status", "أُرسل الطلب للمدير."); }).catch(function () { say("pw-status", "تعذر الإرسال.", true); });
   }
-  var qrDone = false, QR_URL = "https://claude.ai/artifact/HKfhspNUyxYV5Qn2eMCohg";
+  var qrDone = false, QR_URL = location.origin + location.pathname;
   function renderQr() {
     if (role !== "owner" || qrDone || !$("qr-box")) return; qrDone = true;
     $("qr-url").textContent = QR_URL;
@@ -3053,7 +3134,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       var left = el("span", null, dm(t.date) + " · " + kind + (t.kind === "pay" ? "" : " · " + (t.iname || "") + " × " + t.qty + " @ " + fmt(+t.price || 0)));
       left.appendChild(el("span", "note", (t.name || "") + (t.note ? " · " + t.note : "") + (br === "all" ? " · " + brName(bOf(t)) : "")));
       row.appendChild(left);
-      if (t.photo && /^(https:\/\/|\/_blob\/)/.test(t.photo.url || "")) { var fa = el("a", "link", " 📷 صورة"); fa.href = t.photo.url; fa.target = "_blank"; fa.rel = "noopener"; left.appendChild(fa); }
+      if (t.photo && /^(https:\/\/|data:image\/|\/_blob\/)/.test(t.photo.url || "")) { var fa = el("a", "link", " 📷 صورة"); fa.href = t.photo.url; fa.target = "_blank"; fa.rel = "noopener"; left.appendChild(fa); }
       if (assNs && t.kind !== "pay") { var fl = el("label", "link", t.photo ? " استبدال" : " إرفاق صورة"), fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.style.display = "none"; fi.addEventListener("change", function () { famPhoto(t.id, fi.files[0]); }); fl.appendChild(fi); fl.style.cursor = "pointer"; left.appendChild(fl); }
       var act = el("span", "act"); act.appendChild(el("span", t.kind === "ret" ? "neg num" : "num", (t.kind === "ret" ? "−" : "") + fmt(+t.amount || 0)));
       if (role === "owner") { var ed = el("button", "link", "تعديل"); ed.type = "button"; ed.addEventListener("click", function () { famEdit(t); }); act.appendChild(ed); }
@@ -3376,7 +3457,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     if (!$("simg-date").value) $("simg-date").value = ymd(new Date());
     var g = $("simg-grid"); g.textContent = ""; var flt = $("simg-f").value, n = 0;
     Object.keys(D.supimgs).map(function (k) { return Object.assign({ id: k }, D.supimgs[k]); }).filter(function (x) { return !flt || x.sup === flt; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (+b.ts || 0) - (+a.ts || 0); }).slice(0, 60).forEach(function (x) {
-      n++; var c = el("div", "simg"), ok = x.photo && /^(https:\/\/|\/_blob\/)/.test(x.photo.url || "");
+      n++; var c = el("div", "simg"), ok = x.photo && /^(https:\/\/|data:image\/|\/_blob\/)/.test(x.photo.url || "");
       if (ok) { var a = document.createElement("a"); a.href = x.photo.url; a.target = "_blank"; a.rel = "noopener"; var im = document.createElement("img"); im.src = x.photo.url; im.loading = "lazy"; im.alt = "فاتورة " + supName(x.sup); a.appendChild(im); c.appendChild(a); }
       c.appendChild(el("div", "cap", supName(x.sup) + " · " + dm(x.date) + (x.amount ? " · " + fmt(+x.amount) : "") + (x.note ? " · " + x.note : "")));
       var ed = el("button", "link", "تعديل"); ed.type = "button"; ed.addEventListener("click", function () { editingSimg = x.id; $("simg-sup").value = x.sup; $("simg-date").value = x.date; $("simg-amt").value = x.amount ? String(x.amount) : ""; $("simg-note").value = x.note || ""; $("simg-add").textContent = "حفظ التعديل"; $("simg-cancel").hidden = false; $("simg-sup").scrollIntoView({ block: "center" }); });
@@ -3461,11 +3542,6 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
 
   /* ---------- owner sign-in by password only ---------- */
   var ownerMode = false;
-  function setOwnerMode(on) {
-    ownerMode = on; $("l-user").closest(".field").hidden = on;
-    $("l-go").textContent = on ? "دخول المالك" : "دخول"; $("l-owner").textContent = on ? "رجوع للدخول العادي" : "دخول المالك (بكلمة سر المالك فقط)";
-    $("l-status").textContent = on ? "اكتب كلمة سر المالك." : ""; $("l-pass").value = ""; try { $(on ? "l-pass" : "l-user").focus(); } catch (e) {}
-  }
   /* ---------- bulk select / delete for list boxes (everything goes to the trash) ---------- */
   var BULKS = {
     "exp-body": { label: "المصروفات", min: 2, st: "e-status", del: function (id) { var x = RAW.expenses[id]; if (!x) return Promise.resolve(); if (locked(x.date)) return Promise.reject(); trashPut("exp", "expenses", id, x, "مصروف " + x.date + " · " + fmt(x.amount) + " · " + (x.cat || "")); return store.delExp(id); } },
@@ -5032,7 +5108,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     var cur = $("fc-f").value; fillSelect($("fc-f"), [["", "كل الموظفين"]].concat(Object.keys(users).map(function (u) { return [u, users[u]]; })), cur);
     var flt = $("fc-f").value; g.textContent = ""; var n = 0;
     Object.keys(D.faces).map(function (k) { return Object.assign({ id: k }, D.faces[k]); }).filter(function (x) { return !flt || x.uid === flt; }).sort(function (a, b) { return (+b.ts || 0) - (+a.ts || 0); }).slice(0, 60).forEach(function (x) {
-      n++; var c = el("div", "simg"), dt = new Date(+x.ts || 0), ok = x.photo && /^(https:\/\/|\/_blob\/)/.test(x.photo.url || "");
+      n++; var c = el("div", "simg"), dt = new Date(+x.ts || 0), ok = x.photo && /^(https:\/\/|data:image\/|\/_blob\/)/.test(x.photo.url || "");
       if (ok) { var a = document.createElement("a"); a.href = x.photo.url; a.target = "_blank"; a.rel = "noopener"; var im = document.createElement("img"); im.src = x.photo.url; im.loading = "lazy"; im.alt = "صورة " + x.name; a.appendChild(im); a.addEventListener("click", function (ev) { ev.preventDefault(); openLb(x.photo.url, (x.name || "") + " · " + new Date(+x.ts || 0).toLocaleString("en-GB")); }); c.appendChild(a); }
       else c.appendChild(el("div", "empty", x.noPhoto ? "دخل بدون صورة" : "تخطّى الصورة"));
       c.appendChild(el("div", "cap", (x.name || "") + " · " + dm(ymd(dt)) + " " + dt.getFullYear() + " · " + pad(dt.getHours()) + ":" + pad(dt.getMinutes()) + ":" + pad(dt.getSeconds()) + (x.branch ? " · " + brName(x.branch) : "")));
@@ -5052,7 +5128,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   }
   function faceWeekWa() { var ph = String(miscCfg().ownerPhone || "").replace(/\D/g, ""); try { window.open("https://wa.me/" + ph + "?text=" + encodeURIComponent(faceWeekText()), "_blank"); } catch (e) {} }
   /* ---------- lightbox ---------- */
-  function openLb(url, cap) { if (!/^(https:\/\/|\/_blob\/)/.test(url || "")) return; $("lb-img").src = url; $("lb-cap").textContent = cap || ""; $("lb").hidden = false; }
+  function openLb(url, cap) { if (!/^(https:\/\/|data:image\/|\/_blob\/)/.test(url || "")) return; $("lb-img").src = url; $("lb-cap").textContent = cap || ""; $("lb").hidden = false; }
   /* ---------- client error log ---------- */
   var errSent = 0, errSeen = {};
   function reportErr(msg, where) {
@@ -5210,7 +5286,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       var d = D.debts[id], tr = el("tr"), td = el("td", null, supName(d.sup));
       td.appendChild(el("span", "note", dm(d.date) + " · " + (d.kind === "pay" ? "دفعة" + (d.exp ? " (سُجّلت كمصروف)" : "") : "فاتورة" + (d.due ? " · تستحق " + dm(d.due) : "")) + (d.note ? " · " + d.note : "")));
       var pw = el("span", "note");
-      if (d.photo && /^(https:\/\/|\/_blob\/)/.test(d.photo.url || "")) { var pa = el("a", "link", "📷 عرض الصورة"); pa.href = d.photo.url; pa.target = "_blank"; pa.rel = "noopener"; pw.appendChild(pa); pw.appendChild(document.createTextNode(" ")); }
+      if (d.photo && /^(https:\/\/|data:image\/|\/_blob\/)/.test(d.photo.url || "")) { var pa = el("a", "link", "📷 عرض الصورة"); pa.href = d.photo.url; pa.target = "_blank"; pa.rel = "noopener"; pw.appendChild(pa); pw.appendChild(document.createTextNode(" ")); }
       if (assNs) { var pl = el("label", "link", d.photo ? "استبدال الصورة" : "إرفاق صورة"), pin = document.createElement("input"); pin.type = "file"; pin.accept = "image/*"; pin.style.display = "none"; pin.addEventListener("change", function () { debtPhoto(id, pin.files[0]); }); pl.appendChild(pin); pl.style.cursor = "pointer"; pw.appendChild(pl); }
       td.appendChild(pw);
       tr.appendChild(td);
@@ -5325,7 +5401,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       var t0d = new Date(), dc = {}; t0d.setHours(0, 0, 0, 0);
       Object.keys(D.trash).forEach(function (k) { var t = D.trash[k]; if ((+t.ts || 0) >= t0d.getTime() && t.kind !== "alert") dc[t.name || "—"] = (dc[t.name || "—"] || 0) + 1; });
       Object.keys(dc).forEach(function (n) { if (dc[n] >= 8) out.push({ lvl: "bad", t: "حذف كثير اليوم: " + n + " أرسل " + dc[n] + " عنصرًا إلى السلة. راجع سلة المحذوفات." }); });
-      Object.keys(D.faces).map(function (k) { return D.faces[k]; }).filter(function (x) { return Date.now() - (+x.ts || 0) < 12 * 36e5; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 4).forEach(function (x) { var d0 = new Date(+x.ts); out.push({ lvl: "warn", img: x.photo && /^(https:\/\/|\/_blob\/)/.test(x.photo.url || "") ? x.photo.url : "", t: "دخل " + (x.name || "") + (x.photo ? " بصورة" : x.noPhoto ? " بدون صورة" : " (تخطّى الصورة)") + " الساعة " + pad(d0.getHours()) + ":" + pad(d0.getMinutes()) + " " + dm(ymd(d0)) + "." }); });
+      Object.keys(D.faces).map(function (k) { return D.faces[k]; }).filter(function (x) { return Date.now() - (+x.ts || 0) < 12 * 36e5; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 4).forEach(function (x) { var d0 = new Date(+x.ts); out.push({ lvl: "warn", img: x.photo && /^(https:\/\/|data:image\/|\/_blob\/)/.test(x.photo.url || "") ? x.photo.url : "", t: "دخل " + (x.name || "") + (x.photo ? " بصورة" : x.noPhoto ? " بدون صورة" : " (تخطّى الصورة)") + " الساعة " + pad(d0.getHours()) + ":" + pad(d0.getMinutes()) + " " + dm(ymd(d0)) + "." }); });
       var wkSent = ""; try { wkSent = localStorage.getItem("tea-wk-sent") || ""; } catch (e) {}
       if (new Date().getDay() >= 4 && wkSent !== weekKey()) out.push({ lvl: "warn", t: "حان موعد ملخص الأسبوع. اضغط «ملخص الأسبوع (واتساب)» في تقرير المالك." });
       if (!String(miscCfg().ownerPhone || "").replace(/\D/g, "")) out.push({ lvl: "warn", t: "لم تضبط رقم واتساب المالك. تقارير واتساب تفتح بدون رقم (الإعدادات ← ضوابط الحذف)." });
@@ -7115,7 +7191,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       var dl = el("button", "btn small ghost", delLabel("de:e:" + x.id)); dl.type = "button"; dl.addEventListener("click", function () { deExpDel(x.id); });
       row.appendChild(lab); row.appendChild(inp); row.appendChild(sv); if (role !== "employee") row.appendChild(dl);
       var rcw = el("div", "act");
-      if (x.receipt && /^(https:\/\/|\/_blob\/)/.test(x.receipt.url || "")) { var ra = el("a", "link", "عرض الإيصال"); ra.href = x.receipt.url; ra.target = "_blank"; ra.rel = "noopener"; rcw.appendChild(ra); }
+      if (x.receipt && /^(https:\/\/|data:image\/|\/_blob\/)/.test(x.receipt.url || "")) { var ra = el("a", "link", "عرض الإيصال"); ra.href = x.receipt.url; ra.target = "_blank"; ra.rel = "noopener"; rcw.appendChild(ra); }
       if (assNs) { var rl = el("label", "link", x.receipt ? "استبدال الإيصال" : "إرفاق إيصال"), rf = document.createElement("input"); rf.type = "file"; rf.accept = "image/*"; rf.style.display = "none"; rf.addEventListener("change", function () { deReceipt(x.id, rf.files[0]); }); rl.appendChild(rf); rl.style.cursor = "pointer"; rcw.appendChild(rl); }
       if (rcw.children.length) row.appendChild(rcw);
       box.appendChild(row);
@@ -7326,7 +7402,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   $("al-bk").addEventListener("click", function () { exportBackup(); });
   $("dr-wa").addEventListener("click", dailyReport);
   $("al-del").addEventListener("click", function () { var d = alDis(); alToTrash(computeAlerts().filter(function (a) { return d.indexOf(a.t) < 0; })); });
-  (window.claude && window.claude.use ? window.claude.use("assets") : Promise.resolve(null)).catch(function () { return null; }).then(function (a) { if (a) { assNs = a; render(); } });
+  assNs = LocalAssets; render();
   $("de-unlock").addEventListener("click", reqUnlock);
   $("de-hist-btn").addEventListener("click", showHist);
   $("ms-export").addEventListener("click", monthSummary);
@@ -7468,7 +7544,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   render();
   syncForm(false);
 
-  var dlp = (window.claude && window.claude.use) ? window.claude.use("downloads") : Promise.resolve(null);
+  var dlp = Promise.resolve(LocalDL);
   dlp.catch(function () { return null; }).then(function (dl) {
     if (!dl) return;
     dlNs = dl;
@@ -7499,15 +7575,11 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     m.textContent = msg;
     m.className = "gate-msg" + (warn ? " warn" : "");
   }
-  function use(name) {
-    return (window.claude && window.claude.use) ? window.claude.use(name).catch(function () { return null; }) : Promise.resolve(null);
-  }
   function usersFirst() { if (usersReady) return; usersReady = true; afterUsers(); }
 
   function avatarEl() {
     if (appUser) return el("span", "ini", initial(appUser.name));
-    var img = document.createElement("img"); img.src = claudeMe.avatarUrl; img.alt = "";
-    return img;
+    return el("span", "ini", initial(claudeMe.name));
   }
   function renderWho() {
     var disp = appUser ? appUser.name : (claudeMe.name || "مرحبًا");
@@ -7522,7 +7594,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     });
     who.appendChild(wb);
     who.appendChild(el("span", "pill " + role, ROLE_LABEL[role]));
-    if (appUser || Object.keys(D.users).length) {
+    if (appUser || hasOwnerAcct()) {
       var out = el("button", "link", "تسجيل الخروج"); out.type = "button";
       out.style.minHeight = "36px"; out.addEventListener("click", logout);
       who.appendChild(out);
@@ -7541,7 +7613,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     $("gate").hidden = false;
     setGate("سجّل دخولك باسم المستخدم وكلمة السر.");
     $("login-form").hidden = false;
-    var hcl = false; try { hcl = localStorage.getItem("tea-hcl") === "1"; } catch (e) {} $("l-owner").hidden = claudeRole !== "owner" || hcl || !!miscCfg().hideClaude;
+    
     $("l-pass").value = "";
     $("l-status").textContent = "";
     setTimeout(function () { try { $("l-user").focus(); } catch (e) {} }, 0);
@@ -7573,7 +7645,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     recordLogin();
   }
   function afterUsers() {
-    if (!Object.keys(D.users).length) { appUser = null; enterApp(); return; }
+    if (!hasOwnerAcct()) { appUser = null; enterApp(); return; }
     var sid = null;
     try { sid = sessionStorage.getItem(SESSION); } catch (e) {}
     var u = sid && D.users[sid];
@@ -7594,7 +7666,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   function logout() {
     appUser = null;
     try { sessionStorage.removeItem(SESSION); } catch (e) {}
-    if (Object.keys(D.users).length) showLogin(); else enterApp();
+    if (hasOwnerAcct()) showLogin(); else enterApp();
   }
   async function doLogin(ev) {
     ev.preventDefault();
@@ -7633,7 +7705,6 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       appUser = { id: found, name: u.name, role: RANK[u.role] ? u.role : "employee", branch: u.branch || "", nofin: !!u.nofin };
       try { sessionStorage.setItem(SESSION, found); } catch (e) {}
       $("l-pass").value = "";
-      if (ownerMode) { setOwnerMode(false); try { history.replaceState(null, "", location.pathname + location.search); } catch (e2) {} }
       if (faceNeeded(u)) { faceGate(u, found, enterApp); return; }
       enterApp();
     } catch (e) {
@@ -7735,7 +7806,6 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   $("u-save").addEventListener("click", saveUser);
   $("u-cancel").addEventListener("click", function () { resetUserForm(); say("u-status", ""); });
   $("login-form").addEventListener("submit", doLogin);
-  $("l-owner").addEventListener("click", function () { setOwnerMode(!ownerMode); });
   $("fam-emp-on").addEventListener("change", famEmpToggle); $("fam-upd").addEventListener("click", famUpdate); $("fam-ecancel").addEventListener("click", famEditEnd);
   $("fe-in").addEventListener("click", function () { famEmpRec("in"); }); $("fe-ret").addEventListener("click", function () { famEmpRec("ret"); });
   $("fe-fam").addEventListener("change", function () { renderFamEmp(); });
@@ -7746,28 +7816,16 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
   $("srch-q").addEventListener("input", pageSearch);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("srch-panel").hidden = true; });
 
-  /* ---------- start: the Claude account sets the ceiling, then the app login picks the person ---------- */
-  async function boot() {
-    var res = await Promise.all([use("db"), use("user")]);
-    var db = res[0], user = res[1];
-    if (!db || !user) {
-      setGate("افتح الصفحة بحساب Claude الذي دُعيت به، ثم سجّل دخولك باسم المستخدم وكلمة السر. إذا ما عندك دعوة اطلبها من المدير.", true);
-      return;
-    }
-    claudeMe = await user.me();
-    var isOwner = await user.isOwner(), canEdit = await user.canEdit(), canW = await user.can("data.write");
-    var r = isOwner ? "owner" : canEdit ? "admin" : (canW === false ? "viewer" : "employee");
-    if (r === "viewer") {
-      setGate("حسابك مضاف للعرض فقط. اطلب من المدير تغيير صلاحيته إلى موظف أو أدمن.", true);
-      return;
-    }
-    claudeRole = r; userNs = user;
-    setGate("جاري تحميل الحسابات…");
-    store = dbStore(db); wrapTrain(); setTrain(TRAIN);
-    setTimeout(usersFirst, 6000);
+  /* ---------- start: no account needed. With no owner account the app opens as the owner; once an owner account exists, login is by username + password ---------- */
+  function boot() {
+    claudeMe = { id: "local", name: "المالك", avatarUrl: "" };
+    claudeRole = "owner"; userNs = LocalUser;
+    setGate("جاري التحميل…");
+    store = dbStore(LocalDB); wrapTrain(); setTrain(TRAIN);
+    setTimeout(usersFirst, 1500);
   }
   boot();
 })();
 </script>
-
-</body></html>
+</body>
+</html>

@@ -7842,6 +7842,7 @@ const app=initializeApp(c); const auth=getAuth(app); const db=getFirestore(app);
 signInAnonymously(auth).catch(()=>{});
 window.cloudUsers=[];
 onSnapshot(query(collection(db,"users"),orderBy("createdAt")),(sn)=>{window.cloudUsers=[];sn.forEach(d=>window.cloudUsers.push({id:d.id,...d.data()}));console.log("cloud users:",window.cloudUsers);});
-</script>
+</script> 
+   <script type="module" src="cloud.js"></script>
 </body>
 </html>

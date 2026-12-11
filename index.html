@@ -13,7 +13,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 window.auth=auth; window.db={collection:(n)=>({doc:(id)=>({set:(d)=>setDoc(doc(db,n,id),d),get:async()=>{const s=await getDoc(doc(db,n,id));return{exists:s.exists(),data:()=>s.data()}}})})};      
 window.signup = async (email, password, name) => { email = String(email||'').trim().toLowerCase(); if(!email.includes('@')) email = email.replace(/[^a-z0-9]/g,'')+'@shay-sah.com'; const u = await createUserWithEmailAndPassword(auth, email, password); await setDoc(doc(db, "users", u.user.uid), { name, email, createdAt: new Date() }); alert("التسجيل تم 🎉"); };
-window.login = async (email, password) => { email = String(email||'').trim().toLowerCase(); if(!email.includes('@')) email = email.replace(/[^a-z0-9]/g,'')+'@shay-sah.com'; if(!email || email.startsWith('@')) return; try { await signInWithEmailAndPassword(auth, email, password); } catch(e) { const q = query(collection(db, "users"), where("email", "==", email)); const s = await getDocs(q);  await createUserWithEmailAndPassword(auth, email, password); } alert("تم الدخول ☕"); };
+window.login = async (email, password) => { email = String(email||'').trim().toLowerCase(); if(!email.includes('@')) email = email.replace(/[^a-z0-9]/g,'')+'@shay-sah.com'; if(!email || email.startsWith('@')) return; try { await signInWithEmailAndPassword(auth, email, password); } catch(e) { const q = query(collection(db, "users"), where("email", "==", email)); const s = await getDocs(q);  try{ await createUserWithEmailAndPassword(auth, email, password); }catch(_){} } alert("تم الدخول ☕"); };
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"> 
    

@@ -7930,14 +7930,14 @@ setInterval(pushToCloud, 5000);
 pushToCloud();
 </script> 
    script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp, getApps }  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const app = initializeApp(c);
+const app = getApps().length ? getApps()[0] : initializeApp(c);
 const auth = getAuth(app);
 const db = getFirestore(app);
-signInAnonymously(auth).catch(()=>{});
+signInAnonymously(auth).then(()=>{ pushToCloud(); setInterval(pushToCloud, 5000); }).catch(()=>{});
 
 const LS_KEY = "tea-sah-data-v1";
 
@@ -7969,10 +7969,6 @@ onSnapshot(collection(db, "users"), (snap)=>{
   if(changed){ setLocal(local); location.reload(); }
 });
 
-setInterval(pushToCloud, 5000);
-pushToCloud();
 </script>
-</body>
-</html>
 </body>
 </html>

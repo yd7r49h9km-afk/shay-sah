@@ -7929,46 +7929,41 @@ onSnapshot(collection(db, "users"), (snap)=>{
 setInterval(pushToCloud, 5000);
 pushToCloud();
 </script> 
-   script type="module">
-import { initializeApp, getApps }  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = getApps().length ? getApps()[0] : initializeApp(c);
 const auth = getAuth(app);
 const db = getFirestore(app);
-signInAnonymously(auth).then(()=>{ pushToCloud(); setInterval(pushToCloud, 5000); }).catch(()=>{});
 
-const LS_KEY = "tea-sah-data-v1";
-
-function getLocal(){
-  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; }
-}
-function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
-
-// رفع: اللي في جهازك يروح للسحابة
 async function pushToCloud(){
-  const local = getLocal();
-  const users = local.users || {};
+  const users = (window.D && window.D.users) || {};
   for(const id of Object.keys(users)){
-    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){}
+    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){ console.log("push fail", e); }
   }
 }
 
-// تنزيل: اللي في السحابة ينزل لجهازك
+let firstSnap = true;
 onSnapshot(collection(db, "users"), (snap)=>{
-  const local = getLocal();
-  if(!local.users) local.users = {};
+  if(!window.D) return;
+  if(!window.D.users) window.D.users = {};
   let changed = false;
   snap.forEach(d=>{
-    if(JSON.stringify(local.users[d.id]||{}) !== JSON.stringify(d.data())){
-      local.users[d.id] = d.data();
+    if(JSON.stringify(window.D.users[d.id]||{}) !== JSON.stringify(d.data())){
+      window.D.users[d.id] = d.data();
       changed = true;
     }
   });
-  if(changed){ setLocal(local); location.reload(); }
+  if(changed && !firstSnap){
+    try{ if(typeof store === "function") store(); }catch(e){}
+    try{ if(typeof render === "function") render(); }catch(e){}
+  }
+  firstSnap = false;
 });
 
+signInAnonymously(auth).then(()=>{ pushToCloud(); setInterval(pushToCloud, 5000); }).catch(()=>{});
 </script>
 </body>
 </html>

@@ -7945,7 +7945,7 @@ async function pushToCloud(){
   }
 }
 
-let firstSnap = true;
+
 onSnapshot(collection(db, "users"), (snap)=>{
   if(!window.D) return;
   if(!window.D.users) window.D.users = {};
@@ -7956,11 +7956,11 @@ onSnapshot(collection(db, "users"), (snap)=>{
       changed = true;
     }
   });
-  if(changed && !firstSnap){
+  if(changed ){
     try{ if(typeof store === "function") store(); }catch(e){}
     try{ if(typeof render === "function") render(); }catch(e){}
   }
-  firstSnap = false;
+  
 });
 
 signInAnonymously(auth).then(()=>{ pushToCloud(); setInterval(pushToCloud, 5000); }).catch(()=>{});

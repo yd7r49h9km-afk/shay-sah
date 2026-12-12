@@ -7843,6 +7843,136 @@ signInAnonymously(auth).catch(()=>{});
 window.cloudUsers=[];
 onSnapshot(query(collection(db,"users"),orderBy("createdAt")),(sn)=>{window.cloudUsers=[];sn.forEach(d=>window.cloudUsers.push({id:d.id,...d.data()}));console.log("cloud users:",window.cloudUsers);});
 </script> 
-   <script type="module" src="cloud.js"></script>
+   <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(c);
+const auth = getAuth(app);
+const db = getFirestore(app);
+signInAnonymously(auth).catch(()=>{});
+
+const LS_KEY = "tea-sah-data-v1";
+
+function getLocal(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; }
+}
+function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+
+// رفع: اللي في جهازك يروح للسحابة
+async function pushToCloud(){
+  const local = getLocal();
+  const users = local.users || {};
+  for(const id of Object.keys(users)){
+    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){}
+  }
+}
+
+// تنزيل: اللي في السحابة ينزل لجهازك
+onSnapshot(collection(db, "users"), (snap)=>{
+  const local = getLocal();
+  if(!local.users) local.users = {};
+  let changed = false;
+  snap.forEach(d=>{
+    if(JSON.stringify(local.users[d.id]||{}) !== JSON.stringify(d.data())){
+      local.users[d.id] = d.data();
+      changed = true;
+    }
+  });
+  if(changed){ setLocal(local); location.reload(); }
+});
+
+setInterval(pushToCloud, 5000);
+pushToCloud();
+</script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(c);
+const auth = getAuth(app);
+const db = getFirestore(app);
+signInAnonymously(auth).catch(()=>{});
+
+const LS_KEY = "tea-sah-data-v1";
+
+function getLocal(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; }
+}
+function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+
+// رفع: اللي في جهازك يروح للسحابة
+async function pushToCloud(){
+  const local = getLocal();
+  const users = local.users || {};
+  for(const id of Object.keys(users)){
+    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){}
+  }
+}
+
+// تنزيل: اللي في السحابة ينزل لجهازك
+onSnapshot(collection(db, "users"), (snap)=>{
+  const local = getLocal();
+  if(!local.users) local.users = {};
+  let changed = false;
+  snap.forEach(d=>{
+    if(JSON.stringify(local.users[d.id]||{}) !== JSON.stringify(d.data())){
+      local.users[d.id] = d.data();
+      changed = true;
+    }
+  });
+  if(changed){ setLocal(local); location.reload(); }
+});
+
+setInterval(pushToCloud, 5000);
+pushToCloud();
+</script> 
+   script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(c);
+const auth = getAuth(app);
+const db = getFirestore(app);
+signInAnonymously(auth).catch(()=>{});
+
+const LS_KEY = "tea-sah-data-v1";
+
+function getLocal(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; }
+}
+function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+
+// رفع: اللي في جهازك يروح للسحابة
+async function pushToCloud(){
+  const local = getLocal();
+  const users = local.users || {};
+  for(const id of Object.keys(users)){
+    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){}
+  }
+}
+
+// تنزيل: اللي في السحابة ينزل لجهازك
+onSnapshot(collection(db, "users"), (snap)=>{
+  const local = getLocal();
+  if(!local.users) local.users = {};
+  let changed = false;
+  snap.forEach(d=>{
+    if(JSON.stringify(local.users[d.id]||{}) !== JSON.stringify(d.data())){
+      local.users[d.id] = d.data();
+      changed = true;
+    }
+  });
+  if(changed){ setLocal(local); location.reload(); }
+});
+
+setInterval(pushToCloud, 5000);
+pushToCloud();
+</script>
+</body>
+</html>
 </body>
 </html>

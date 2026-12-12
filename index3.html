@@ -7860,27 +7860,33 @@ function getLocal(){
 }
 function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
 
-// رفع: اللي في جهازك يروح للسحابة
+let isPushing = false;
+let isPulling = false;
+
 async function pushToCloud(){
-  const local = getLocal();
-  const users = local.users || {};
-  for(const id of Object.keys(users)){
-    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){}
-  }
+  if(isPulling) return;
+  isPushing = true;
+  try{
+    const local = getLocal();
+    await setDoc(doc(db, "app", "main"), { data: JSON.stringify(local), updatedAt: Date.now() });
+  }catch(e){ console.log("push error", e); }
+  finally{ setTimeout(()=>{ isPushing = false; }, 500); }
 }
 
-// تنزيل: اللي في السحابة ينزل لجهازك
-onSnapshot(collection(db, "users"), (snap)=>{
-  const local = getLocal();
-  if(!local.users) local.users = {};
-  let changed = false;
-  snap.forEach(d=>{
-    if(JSON.stringify(local.users[d.id]||{}) !== JSON.stringify(d.data())){
-      local.users[d.id] = d.data();
-      changed = true;
+onSnapshot(doc(db, "app", "main"), (snap)=>{
+  if(isPushing || !snap.exists()) return;
+  isPulling = true;
+  try{
+    const cloud = JSON.parse(snap.data().data || "{}");
+    const local = getLocal();
+    if(JSON.stringify(local) !== JSON.stringify(cloud)){
+      setLocal(cloud);
+      if(typeof renderAll === 'function') renderAll();
+      else if(typeof render === 'function') render();
+      else location.reload();
     }
-  });
-  if(changed){ setLocal(local); location.reload(); }
+  }catch(e){ console.log(e); }
+  setTimeout(()=>{ isPulling = false; }, 500);
 });
 
 setInterval(pushToCloud, 5000);
@@ -7903,27 +7909,33 @@ function getLocal(){
 }
 function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
 
-// رفع: اللي في جهازك يروح للسحابة
+let isPushing = false;
+let isPulling = false;
+
 async function pushToCloud(){
-  const local = getLocal();
-  const users = local.users || {};
-  for(const id of Object.keys(users)){
-    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){}
-  }
+  if(isPulling) return;
+  isPushing = true;
+  try{
+    const local = getLocal();
+    await setDoc(doc(db, "app", "main"), { data: JSON.stringify(local), updatedAt: Date.now() });
+  }catch(e){ console.log("push error", e); }
+  finally{ setTimeout(()=>{ isPushing = false; }, 500); }
 }
 
-// تنزيل: اللي في السحابة ينزل لجهازك
-onSnapshot(collection(db, "users"), (snap)=>{
-  const local = getLocal();
-  if(!local.users) local.users = {};
-  let changed = false;
-  snap.forEach(d=>{
-    if(JSON.stringify(local.users[d.id]||{}) !== JSON.stringify(d.data())){
-      local.users[d.id] = d.data();
-      changed = true;
+onSnapshot(doc(db, "app", "main"), (snap)=>{
+  if(isPushing || !snap.exists()) return;
+  isPulling = true;
+  try{
+    const cloud = JSON.parse(snap.data().data || "{}");
+    const local = getLocal();
+    if(JSON.stringify(local) !== JSON.stringify(cloud)){
+      setLocal(cloud);
+      if(typeof renderAll === 'function') renderAll();
+      else if(typeof render === 'function') render();
+      else location.reload();
     }
-  });
-  if(changed){ setLocal(local); location.reload(); }
+  }catch(e){ console.log(e); }
+  setTimeout(()=>{ isPulling = false; }, 500);
 });
 
 setInterval(pushToCloud, 5000);

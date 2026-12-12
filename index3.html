@@ -2517,7 +2517,8 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       try { localStorage.setItem(LS_KEY, JSON.stringify(data)); }
       catch (e) { var n = document.getElementById("store-note"); if (n) n.textContent = "مساحة التخزين في المتصفح ممتلئة، والتغييرات الأخيرة لم تُحفظ. نزّل نسخة احتياطية من الإعدادات ثم احذف صورًا أو بيانات قديمة."; }
     }
-    function save() { if (!timer) timer = setTimeout(flush, 120); }
+    var changeCb = null;
+    function save() { if (!timer) timer = setTimeout(flush, 120); if (changeCb) { try { changeCb(); } catch (e) { if (window.console) console.error(e); } } }
     window.addEventListener("pagehide", function () { if (timer) { clearTimeout(timer); flush(); } });
     window.addEventListener("beforeunload", function () { if (timer) { clearTimeout(timer); flush(); } });
     function copy(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -2536,6 +2537,19 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
     }
     function put(name, id, v) { (data[name] = data[name] || {})[id] = copy(v); save(); notify(name); }
     return {
+      /* cloud sync bridge (used only by the Firestore module at the bottom of the page) */
+      sync: {
+        export: function () { return JSON.stringify(data); },
+        flushNow: function () { if (timer) { clearTimeout(timer); } flush(); },
+        onChange: function (fn) { changeCb = fn; },
+        hasData: function () { return Object.keys(data).some(function (k) { return k !== "_meta" && data[k] && Object.keys(data[k]).length; }); },
+        import: function (str) {
+          var obj = JSON.parse(str); if (!obj || typeof obj !== "object") throw new Error("bad data");
+          var names = Object.keys(obj).concat(Object.keys(data)).filter(function (k) { return k !== "_meta"; });
+          obj._meta = { seeded: 2 }; data = obj; if (timer) { clearTimeout(timer); } flush();
+          names.filter(function (n, i) { return names.indexOf(n) === i; }).forEach(notify);
+        }
+      },
       collection: function (name) {
         var q = query(name, function () { return true; });
         return {
@@ -2553,6 +2567,7 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
       }
     };
   })();
+  window.TeaStore = LocalDB.sync;
   window.addEventListener("storage", function (e) { if (e.key === LS_KEY) location.reload(); });
   var LocalUser = { id: function () { return Promise.resolve("local"); }, profiles: function () { return Promise.resolve({}); } };
   var LocalAssets = {
@@ -7834,148 +7849,117 @@ html[data-skin="royal"] .srch-hit { outline-color: var(--gold) !important; backg
 })();
 </script>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,onSnapshot,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const c={apiKey:"AIzaSyDoNcI0SUmwXTyoyG2MCDUFqTgtks-VKSE",authDomain:"shay-sah.firebaseapp.com",projectId:"shay-sah",storageBucket:"shay-sah.firebasestorage.app",messagingSenderId:"53941645442",appId:"1:53941645442:web:b66ad7a958f40d0ca9449b"};
-const app=initializeApp(c); const auth=getAuth(app); const db=getFirestore(app);
-signInAnonymously(auth).catch(()=>{});
-window.cloudUsers=[];
-onSnapshot(query(collection(db,"users"),orderBy("createdAt")),(sn)=>{window.cloudUsers=[];sn.forEach(d=>window.cloudUsers.push({id:d.id,...d.data()}));console.log("cloud users:",window.cloudUsers);});
-</script> 
-   <script type="module">
+/* ============ Cloud sync: Firestore is the single source of truth, localStorage is only a local copy ============
+   Document: users/{auth.currentUser.uid}  =>  { data: "<JSON string of the whole app data>", updatedAt: <Date.now()> }
+   Every device signs in silently, in the background, to the SAME shared Firebase account (no anonymous sign-in,
+   no login button), so auth.currentUser.uid is identical everywhere and all devices use one document. */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const app = initializeApp(c);
+const firebaseConfig = { apiKey: "AIzaSyDoNcI0SUmwXTyoyG2MCDUFqTgtks-VKSE", authDomain: "shay-sah.firebaseapp.com", projectId: "shay-sah", storageBucket: "shay-sah.firebasestorage.app", messagingSenderId: "53941645442", appId: "1:53941645442:web:b66ad7a958f40d0ca9449b" };
+const SYNC_EMAIL = "sync@shay.com";
+const SYNC_PASSWORD = "edrees77067";
+
+const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-signInAnonymously(auth).catch(()=>{});
+const store = window.TeaStore;            // bridge to the app's local store (localStorage key tea-sah-data-v1)
+const AT_KEY = "tea-sah-sync-at";
 
-const LS_KEY = "tea-sah-data-v1";
+let curUser = null;
+let cloudReady = false;                   // true only after the first read from Firestore finished
+let isApplyingRemote = false;             // true while a cloud update is being written into the app
+let localUpdatedAt = 0; try { localUpdatedAt = +localStorage.getItem(AT_KEY) || 0; } catch (e) {}
+let pushing = false, pushAgain = false, pushTimer = null, unsub = null;
 
-function getLocal(){
-  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; }
-}
-function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+function setUpdatedAt(t) { localUpdatedAt = t; try { localStorage.setItem(AT_KEY, String(t)); } catch (e) {} }
+function userDoc(user) { return doc(db, "users", user.uid); }
+function cloudHasData(str) { try { const o = JSON.parse(str || "{}"); return Object.keys(o).some(k => k !== "_meta" && o[k] && Object.keys(o[k]).length); } catch (e) { return false; } }
 
-let isPushing = false;
-let isPulling = false;
-
-async function pushToCloud(){
-  if(isPulling) return;
-  isPushing = true;
-  try{
-    const local = getLocal();
-    await setDoc(doc(db, "app", "main"), { data: JSON.stringify(local), updatedAt: Date.now() });
-  }catch(e){ console.log("push error", e); }
-  finally{ setTimeout(()=>{ isPushing = false; }, 500); }
+function applyRemote(str, at, why) {
+  isApplyingRemote = true;
+  try { store.import(str); setUpdatedAt(at); console.log("REMOTE UPDATE", why, new Date(at).toISOString()); }
+  catch (e) { console.log("REMOTE APPLY FAILED", e && e.message ? e.message : e); }
+  finally { isApplyingRemote = false; }
 }
 
-onSnapshot(doc(db, "app", "main"), (snap)=>{
-  if(isPushing || !snap.exists()) return;
-  isPulling = true;
-  try{
-    const cloud = JSON.parse(snap.data().data || "{}");
-    const local = getLocal();
-    if(JSON.stringify(local) !== JSON.stringify(cloud)){
-      setLocal(cloud);
-      if(typeof renderAll === 'function') renderAll();
-      else if(typeof render === 'function') render();
-      else location.reload();
-    }
-  }catch(e){ console.log(e); }
-  setTimeout(()=>{ isPulling = false; }, 500);
+async function pushToCloud() {
+  if (isApplyingRemote) return;           // never echo a cloud update back to the cloud
+  if (!cloudReady || !curUser) return;    // never push before the first load from Firestore
+  if (!store.hasData()) return;           // never send an empty local copy
+  if (pushing) { pushAgain = true; return; }
+  pushing = true;
+  const at = Date.now(), prev = localUpdatedAt;
+  setUpdatedAt(at);                       // set first so our own snapshot echo is not "newer"
+  try {
+    const json = store.export();
+    await setDoc(userDoc(curUser), { data: json, updatedAt: at });
+    console.log("PUSH OK", new Date(at).toISOString(), Math.round(json.length / 1024) + " KB");
+  } catch (e) {
+    console.log("PUSH FAILED", e && e.message ? e.message : e);
+    setUpdatedAt(prev); setTimeout(schedulePush, 10000);   // retry later
+  } finally {
+    pushing = false;
+    if (pushAgain) { pushAgain = false; schedulePush(); }
+  }
+}
+function schedulePush() { clearTimeout(pushTimer); pushTimer = setTimeout(pushToCloud, 250); }
+
+// any local change (sale, expense, user, ...): localStorage first, then the whole copy to Firestore
+store.onChange(function () {
+  if (isApplyingRemote || !cloudReady || !curUser) return;
+  store.flushNow();
+  schedulePush();
 });
 
-setInterval(pushToCloud, 5000);
-pushToCloud();
-</script>
-  <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const app = initializeApp(c);
-const auth = getAuth(app);
-const db = getFirestore(app);
-signInAnonymously(auth).catch(()=>{});
-
-const LS_KEY = "tea-sah-data-v1";
-
-function getLocal(){
-  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; }
-}
-function setLocal(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
-
-let isPushing = false;
-let isPulling = false;
-
-async function pushToCloud(){
-  if(isPulling) return;
-  isPushing = true;
-  try{
-    const local = getLocal();
-    await setDoc(doc(db, "users", auth.currentUser.uid), { data: JSON.stringify(local), updatedAt: Date.now() });
-  }catch(e){ console.log("push error", e); }
-  finally{ setTimeout(()=>{ isPushing = false; }, 500); }
+function listen(user) {
+  if (unsub) unsub();
+  unsub = onSnapshot(userDoc(user), (snap) => {
+    if (!snap.exists() || snap.metadata.hasPendingWrites) return;     // ignore our own not-yet-confirmed writes
+    const d = snap.data(), at = +d.updatedAt || 0;
+    if (at <= localUpdatedAt) return;                                  // not newer than what we already have
+    applyRemote(d.data, at, "(snapshot)");
+  }, (e) => console.log("LISTEN FAILED", e && e.message ? e.message : e));
 }
 
-onSnapshot(doc(db, "users", auth.currentUser.uid), (snap)=>{
-  if(isPushing || !snap.exists()) return;
-  isPulling = true;
-  try{
-    const cloud = JSON.parse(snap.data().data || "{}");
-    const local = getLocal();
-    if(JSON.stringify(local) !== JSON.stringify(cloud)){
-      setLocal(cloud);
-      if(typeof renderAll === 'function') renderAll();
-      else if(typeof render === 'function') render();
-      else location.reload();
+async function firstLoad(user) {
+  curUser = user; cloudReady = false;
+  try {
+    const snap = await getDoc(userDoc(user));
+    const d = snap.exists() ? snap.data() : null;
+    if (d && cloudHasData(d.data)) {
+      applyRemote(d.data, +d.updatedAt || Date.now(), "(first load)");   // cloud wins, local copy is replaced
+      cloudReady = true;
+    } else {
+      cloudReady = true;                                                  // cloud is empty: only now publish this device's data
+      await pushToCloud();
     }
-  }catch(e){ console.log(e); }
-  setTimeout(()=>{ isPulling = false; }, 500);
-});
-
-setInterval(pushToCloud, 5000);
-pushToCloud();
-</script> 
-<script type="module">
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const app = getApps().length ? getApps()[0] : initializeApp(c);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-async function pushToCloud(){
-  const users = (window.D && window.D.users) || {};
-  for(const id of Object.keys(users)){
-    try{ await setDoc(doc(db, "users", id), users[id], { merge: true }); }catch(e){ console.log("push fail", e); }
+    listen(user);
+  } catch (e) {
+    console.log("LOAD FAILED", e && e.message ? e.message : e);
+    cloudReady = false;                                                   // stay read-only until a load succeeds
+    setTimeout(() => { if (auth.currentUser) firstLoad(auth.currentUser); }, 10000);
   }
 }
 
-
-onSnapshot(collection(db, "users"), (snap)=>{
-  if(!window.D) return;
-  if(!window.D.users) window.D.users = {};
-  let changed = false;
-  snap.forEach(d=>{
-    if(JSON.stringify(window.D.users[d.id]||{}) !== JSON.stringify(d.data())){
-      window.D.users[d.id] = d.data();
-      changed = true;
-    }
-  });
-  if(changed ){
-    try{ if(typeof store === "function") store(); }catch(e){}
-    try{ if(typeof render === "function") render(); }catch(e){}
-  }
-  
+onAuthStateChanged(auth, (user) => {
+  if (!user) { cloudReady = false; curUser = null; if (unsub) { unsub(); unsub = null; } return; }
+  if (curUser && curUser.uid === user.uid && cloudReady) return;
+  firstLoad(user);
 });
 
-signInAnonymously(auth).then(()=>{ pushToCloud(); setInterval(pushToCloud, 5000); }).catch(()=>{});
+(async function signIn() {
+  // silent background sign-in with the shared account; retried until it works
+  for (;;) {
+    try {
+      await auth.authStateReady();
+      const u = auth.currentUser;
+      if (!u || u.email !== SYNC_EMAIL) await signInWithEmailAndPassword(auth, SYNC_EMAIL, SYNC_PASSWORD);
+      return;
+    } catch (e) { console.log("AUTH FAILED", e && e.message ? e.message : e); await new Promise(r => setTimeout(r, 10000)); }
+  }
+})();
 </script>
 </body>
 </html>

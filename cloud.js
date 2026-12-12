@@ -9,20 +9,27 @@ await signInAnonymously(auth).catch(()=>{});
 const ref=doc(db,"app","state");
 let fromCloud=false;
 let lastPush=0;
-// 1) اذا تغير شي في السحابة، حدث المحلي وحدث الصفحة
+let cloudLoaded=false;
+let firstCloudSnap=true;
 onSnapshot(ref,(snap)=>{
-  if(!snap.exists()) return;
+  if(!snap.exists()){
+    cloudLoaded=true;
+    firstCloudSnap=false;
+    return;
+  }
   const data=snap.data().data || {};
   fromCloud=true;
   for(const k in data){ try{ localStorage.setItem(k, data[k]); }catch(e){} }
   fromCloud=false;
-  if(Date.now()-lastPush>1000) location.reload();
+  cloudLoaded=true;
+  if(!firstCloudSnap && Date.now()-lastPush>1000) location.reload();
+  firstCloudSnap=false;
 });
-// 2) اذا تغير شي محلي، ارفعه للسحابة
 const origSet=localStorage.setItem.bind(localStorage);
 localStorage.setItem=function(k,v){
   origSet(k,v);
   if(fromCloud) return;
+  if(!cloudLoaded) return;
   lastPush=Date.now();
   const all={};
   for(let i=0;i<localStorage.length;i++){ const key=localStorage.key(i); all[key]=localStorage.getItem(key); }
@@ -32,6 +39,7 @@ const origRemove=localStorage.removeItem.bind(localStorage);
 localStorage.removeItem=function(k){
   origRemove(k);
   if(fromCloud) return;
+  if(!cloudLoaded) return;
   lastPush=Date.now();
   const all={};
   for(let i=0;i<localStorage.length;i++){ const key=localStorage.key(i); all[key]=localStorage.getItem(key); }

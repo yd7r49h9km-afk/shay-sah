@@ -7917,12 +7917,12 @@ async function pushToCloud(){
   isPushing = true;
   try{
     const local = getLocal();
-    await setDoc(doc(db, "users", "__app_main"), { data: JSON.stringify(local), updatedAt: Date.now() });
+    await setDoc(doc(db, "users", auth.currentUser.uid), { data: JSON.stringify(local), updatedAt: Date.now() });
   }catch(e){ console.log("push error", e); }
   finally{ setTimeout(()=>{ isPushing = false; }, 500); }
 }
 
-onSnapshot(doc(db, "users", "__app_main"), (snap)=>{
+onSnapshot(doc(db, "users", auth.currentUser.uid), (snap)=>{
   if(isPushing || !snap.exists()) return;
   isPulling = true;
   try{
